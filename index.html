@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mebin Joseph &mdash; Botanist &amp; Plant Science Researcher</title>
+<meta name="description" content="An editorial-style personal homepage for Mebin Joseph, botanist and plant science researcher based in Nagaland, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ebe5dc;
+    --paper-2:#e2dbcf;
+    --ink:#1c1712;
+    --muted:#615446;
+    --soft:#a29380;
+    --line:rgba(28,23,18,.13);
+    --accent:#c94f36;
+    --accent-soft:#efc9bb;
+    --dark:#1a1816;
+    --dark-2:#23201c;
+    --dark-line:rgba(255,255,255,.12);
+    --white:#fffaf4;
+    --max:1180px;
+    --shadow:0 18px 48px rgba(0,0,0,.14);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Inter",sans-serif;
+    line-height:1.65;
+    background:
+      radial-gradient(circle at top left, rgba(255,255,255,.42), transparent 32%),
+      radial-gradient(circle at 80% 12%, rgba(201,79,54,.06), transparent 24%),
+      linear-gradient(180deg, #f3ede4 0%, var(--paper) 45%, #e7e0d5 100%);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+
+  .skip-link{
+    position:absolute;
+    left:16px;
+    top:-48px;
+    z-index:1000;
+    padding:10px 14px;
+    background:var(--dark);
+    color:#fff;
+    text-decoration:none;
+    border-radius:999px;
+    transition:top .18s ease;
+  }
+  .skip-link:focus{top:16px}
+
+  .shell{
+    width:min(var(--max), calc(100% - 32px));
+    margin:0 auto;
+  }
+
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(235,229,220,.88);
+    border-bottom:1px solid rgba(28,23,18,.08);
+  }
+  .topbar-inner{
+    width:min(var(--max), calc(100% - 32px));
+    margin:0 auto;
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .brand-mark{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    overflow:hidden;
+    flex:0 0 auto;
+    box-shadow:inset 0 0 0 1px rgba(28,23,18,.15);
+    background:
+      radial-gradient(circle at 38% 34%, #f7f1e9 0 31%, transparent 32%),
+      radial-gradient(circle at 52% 62%, #8d7962 0 18%, transparent 19%),
+      radial-gradient(circle at 50% 44%, #c7b6a4 0 63%, #7d6753 64% 100%);
+    position:relative;
+  }
+  .brand-mark::before{
+    content:"";
+    position:absolute;
+    inset:8px 9px 10px;
+    border-radius:50% 50% 46% 54%/42% 46% 54% 58%;
+    background:
+      radial-gradient(circle at 38% 34%, #1c1712 0 7%, transparent 8%),
+      radial-gradient(circle at 66% 34%, #1c1712 0 7%, transparent 8%),
+      radial-gradient(circle at 50% 52%, #1c1712 0 7%, transparent 8%),
+      radial-gradient(circle at 50% 82%, #1c1712 0 10%, transparent 11%);
+    opacity:.94;
+    transform:scale(.9);
+  }
+  .brand-text{
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.18rem;
+    line-height:1;
+    letter-spacing:.01em;
+    white-space:nowrap;
+  }
+
+  .nav{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .nav a{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.74rem;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink);
+    padding:10px 14px;
+    border-radius:999px;
+    transition:background .18s ease, color .18s ease, transform .18s ease;
+  }
+  .nav a:hover{background:rgba(28,23,18,.05)}
+  .nav a.active{
+    background:var(--accent);
+    color:#fff;
+    box-shadow:0 8px 18px rgba(201,79,54,.22);
+  }
+  .nav-toggle{
+    display:none;
+    border:1px solid rgba(28,23,18,.18);
+    background:#f6efe5;
+    color:var(--ink);
+    width:40px;
+    height:40px;
+    border-radius:999px;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+  }
+  .nav-toggle svg{width:18px;height:18px}
+
+  .hero{
+    padding:78px 0 44px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-size:.7rem;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    margin:0;
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(3.2rem, 7vw, 5.6rem);
+    line-height:.9;
+    font-style:italic;
+    font-weight:700;
+    color:var(--accent);
+    text-wrap:balance;
+  }
+  .hero .subtitle{
+    margin:22px auto 0;
+    width:min(36rem, 100%);
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(1.25rem, 2.2vw, 1.8rem);
+    line-height:1.55;
+    color:rgba(28,23,18,.82);
+  }
+  .hero .subtitle em{font-style:italic;color:var(--accent)}
+  .hero .lede{
+    margin:18px auto 0;
+    width:min(52rem, 100%);
+    color:var(--muted);
+    font-size:1rem;
+    line-height:1.8;
+  }
+  .hero-actions{
+    margin-top:28px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .button{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 18px;
+    border-radius:999px;
+    text-decoration:none;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.74rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    border:1px solid rgba(28,23,18,.18);
+    background:rgba(255,250,244,.72);
+    color:var(--ink);
+    transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .button:hover{transform:translateY(-1px);background:#fff;border-color:rgba(28,23,18,.3)}
+  .button.primary{
+    background:var(--dark);
+    color:#fff;
+    border-color:var(--dark);
+  }
+  .button.primary:hover{background:#2b2621}
+
+  .section{
+    padding:38px 0;
+  }
+  .band{
+    padding:56px 0;
+  }
+  .band.dark{
+    background:linear-gradient(180deg, #1c1b19 0%, #161514 100%);
+    color:var(--white);
+  }
+  .band.light{
+    background:linear-gradient(180deg, rgba(255,252,247,.18), rgba(255,252,247,.4));
+  }
+  .band-grid{
+    display:grid;
+    grid-template-columns:minmax(260px, 360px) minmax(0,1fr);
+    gap:clamp(24px, 4vw, 56px);
+    align-items:center;
+  }
+  .band-grid.reverse{
+    grid-template-columns:minmax(0,1fr) minmax(300px, 520px);
+  }
+  .band-grid.reverse .copy{order:1}
+  .band-grid.reverse .visual{order:2}
+
+  .eyebrow-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:"IBM Plex Mono",monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.68rem;
+    color:var(--accent);
+    margin-bottom:16px;
+  }
+  .eyebrow-tag::before{
+    content:"";
+    width:18px;
+    height:1px;
+    background:currentColor;
+    opacity:.9;
+  }
+
+  .quote{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(1.45rem, 3vw, 2.2rem);
+    line-height:1.22;
+    margin:0 0 18px;
+    font-weight:600;
+    color:#f6e7db;
+  }
+  .quote strong{color:#f0a992}
+  .copy p{
+    margin:0 0 16px;
+    color:rgba(255,250,244,.84);
+    font-size:1rem;
+    line-height:1.8;
+  }
+  .band.light .copy p{
+    color:var(--muted);
+  }
+  .copy p strong,
+  .copy p em{
+    color:var(--accent);
+    font-style:normal;
+    font-weight:600;
+  }
+
+  .portrait-frame,
+  .landscape-frame{
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    background:#d8d0c4;
+  }
+  .portrait-frame{
+    width:min(100%, 360px);
+    aspect-ratio:1;
+    border-radius:50%;
+    margin-inline:auto;
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .landscape-frame{
+    width:100%;
+    aspect-ratio:1.35;
+    border-radius:34px 34px 34px 84px;
+    border:1px solid rgba(28,23,18,.1);
+  }
+  .portrait-frame svg,
+  .landscape-frame svg{
+    width:100%;
+    height:100%;
+  }
+
+  .detail-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:16px;
+    margin-top:26px;
+  }
+  .detail{
+    padding:16px 18px;
+    border:1px solid rgba(28,23,18,.12);
+    border-radius:18px;
+    background:rgba(255,250,244,.5);
+  }
+  .band.dark .detail{
+    background:rgba(255,255,255,.03);
+    border-color:rgba(255,255,255,.08);
+  }
+  .detail .label{
+    display:block;
+    margin-bottom:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--soft);
+  }
+  .band.dark .detail .label{color:#bbab98}
+  .detail .value{
+    color:inherit;
+    line-height:1.55;
+  }
+
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+  }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid rgba(28,23,18,.14);
+    background:rgba(255,250,244,.68);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.69rem;
+    letter-spacing:.04em;
+    color:var(--ink);
+  }
+  .band.dark .tag{
+    background:rgba(255,255,255,.04);
+    border-color:rgba(255,255,255,.1);
+    color:#f3e8dc;
+  }
+
+  .section-title{
+    margin:0 0 18px;
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(2rem, 4vw, 3rem);
+    line-height:1;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .band.dark .section-title{color:#fff7ef}
+  .section-lede{
+    margin:0 0 16px;
+    color:var(--muted);
+    line-height:1.85;
+    font-size:1rem;
+    max-width:58ch;
+  }
+
+  .list-rows{
+    display:grid;
+    gap:10px;
+    margin-top:20px;
+  }
+  .list-row{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    padding:12px 0;
+    border-bottom:1px solid rgba(28,23,18,.1);
+  }
+  .band.dark .list-row{
+    border-bottom-color:rgba(255,255,255,.08);
+  }
+  .list-row:last-child{border-bottom:none}
+  .list-row .key{
+    color:var(--muted);
+  }
+  .band.dark .list-row .key{color:#baa995}
+  .list-row .val{
+    text-align:right;
+    color:inherit;
+    font-weight:500;
+  }
+
+  .contact-band{
+    padding:46px 0 30px;
+    background:var(--dark);
+    color:#fff;
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:28px;
+    align-items:end;
+  }
+  .contact-card{
+    padding:20px 0 0;
+  }
+  .contact-title{
+    margin:0 0 8px;
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(1.8rem, 3.4vw, 2.7rem);
+    line-height:1;
+  }
+  .contact-copy{
+    margin:0;
+    color:rgba(255,250,244,.76);
+    line-height:1.8;
+    max-width:54ch;
+  }
+  .socials{
+    display:flex;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .social{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.03);
+    color:#fff;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.05em;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .social:hover{
+    transform:translateY(-1px);
+    background:rgba(255,255,255,.08);
+    border-color:rgba(255,255,255,.3);
+  }
+  .fineprint{
+    margin-top:28px;
+    padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.08);
+    color:rgba(255,250,244,.58);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:none;
+  }
+
+  @media (max-width: 900px){
+    .band-grid,
+    .band-grid.reverse,
+    .contact-grid{
+      grid-template-columns:1fr;
+    }
+    .band-grid.reverse .copy,
+    .band-grid.reverse .visual{order:initial}
+    .socials{justify-content:flex-start}
+  }
+
+  @media (max-width: 760px){
+    .topbar-inner{min-height:64px}
+    .nav-toggle{display:inline-flex}
+    .nav{
+      position:fixed;
+      left:16px;
+      right:16px;
+      top:76px;
+      flex-direction:column;
+      align-items:stretch;
+      gap:4px;
+      padding:12px;
+      border-radius:24px;
+      background:rgba(245,240,232,.96);
+      border:1px solid rgba(28,23,18,.12);
+      box-shadow:var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-8px);
+      transition:opacity .18s ease, transform .18s ease;
+    }
+    .nav.open{
+      opacity:1;
+      pointer-events:auto;
+      transform:none;
+    }
+    .nav a{width:100%}
+    .hero{padding:62px 0 30px}
+    .band{padding:42px 0}
+    .detail-grid{grid-template-columns:1fr}
+    .portrait-frame{width:min(84vw, 320px)}
+    .landscape-frame{border-radius:28px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      scroll-behavior:auto !important;
+    }
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="Mebin Joseph home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Mebin Joseph</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 17h16"></path>
+      </svg>
+    </button>
+
+    <nav class="nav" id="siteNav" aria-label="Primary">
+      <a href="#about" class="active">About</a>
+      <a href="#research">Research</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero shell" id="home">
+    <div class="eyebrow">Field notes &middot; Botany &middot; Research</div>
+    <h1>Hello, I&rsquo;m Mebin</h1>
+    <p class="subtitle">Grounded in <em>Botany</em><br>Inspired by <em>Science</em> and <em>Community</em></p>
+    <p class="lede">
+      I am an Assistant Professor of Botany at St. Joseph University, Nagaland, building a path that connects plant physiology,
+      phytochemistry, and computational plant biology.
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href="mailto:mebinjoseph1496@gmail.com">Email me</a>
+      <a class="button" href="https://www.linkedin.com/in/mebinjoseph" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="shell band-grid reveal" id="about">
+      <div class="visual">
+        <div class="portrait-frame" aria-hidden="true">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Stylized portrait illustration">
+            <defs>
+              <radialGradient id="pbg" cx="35%" cy="32%" r="72%">
+                <stop offset="0%" stop-color="#f8f0e5"/>
+                <stop offset="50%" stop-color="#e9d9c8"/>
+                <stop offset="100%" stop-color="#a37f67"/>
+              </radialGradient>
+              <linearGradient id="hair" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#4e3b34"/>
+                <stop offset="100%" stop-color="#201815"/>
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="200" fill="url(#pbg)"/>
+            <path d="M96 350c15-71 69-110 104-116 50-8 106 18 121 96-42 29-91 44-129 44-48 0-73-10-96-24z" fill="#2a201d" opacity=".92"/>
+            <path d="M130 132c3-38 35-67 75-67 47 0 80 33 84 79 2 21-3 41-13 57-6 10-7 21-5 35 2 16-18 29-59 29-44 0-77-15-81-39-3-17-3-31 1-43 5-12 0-29-2-51z" fill="url(#hair)"/>
+            <path d="M150 135c7-20 26-31 47-31 26 0 48 16 53 41 4 19 0 36-12 50-10 13-20 20-33 20-14 0-28-5-41-17-15-14-19-39-14-63z" fill="#f1ddcc"/>
+            <circle cx="176" cy="151" r="8" fill="#1c1712"/>
+            <circle cx="226" cy="151" r="8" fill="#1c1712"/>
+            <path d="M148 152h20M214 152h20" stroke="#1c1712" stroke-width="6" stroke-linecap="round"/>
+            <path d="M160 185c15 15 62 15 78 0" stroke="#7b4f44" stroke-width="5" stroke-linecap="round"/>
+            <path d="M144 108c24-34 70-50 118-40" stroke="#7aa86f" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M260 76c-6 10-16 20-33 30" stroke="#7aa86f" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M138 250c18 9 43 15 62 15 18 0 39-6 56-15" stroke="#3a2d28" stroke-width="1.7" opacity=".3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="copy">
+        <h2 class="quote"><strong>What fulfils me most as a researcher</strong> is the joy of curiosity: discovering new patterns, sharing knowledge, and contributing to work that matters.</h2>
+        <p>
+          I am currently based in Nagaland, where I teach and continue to build my research profile across plant physiology,
+          phytochemistry, and computational approaches. I like work that moves from the field to the lab and then into a clearer
+          story for others to use.
+        </p>
+        <p>
+          My training spans plant biochemistry, protein structure and thermodynamics, phytochemical analysis, and the growing
+          overlap between biology and data. I care about collaboration, good scientific communication, and creating spaces where
+          people can learn with confidence.
+        </p>
+
+        <div class="detail-grid">
+          <div class="detail">
+            <span class="label">Role</span>
+            <div class="value">Assistant Professor of Botany</div>
+          </div>
+          <div class="detail">
+            <span class="label">Institution</span>
+            <div class="value">St. Joseph University, Dimapur</div>
+          </div>
+          <div class="detail">
+            <span class="label">Focus</span>
+            <div class="value">Plant physiology, phytochemistry, computational biology</div>
+          </div>
+          <div class="detail">
+            <span class="label">Base</span>
+            <div class="value">Nagaland, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="shell band-grid reverse reveal" id="research">
+      <div class="copy">
+        <span class="eyebrow-tag">Research</span>
+        <h2 class="section-title">Raised in the field, shaped by data</h2>
+        <p class="section-lede">
+          My work has grown from hands-on plant science into a broader interest in the way biological systems can be described,
+          visualised, and modelled. I am especially interested in questions that connect physiology with useful computational tools.
+        </p>
+        <p class="section-lede">
+          The same curiosity that led me into botany also keeps me interested in teaching, outreach, and the small communities that
+          make scientific work possible. For me, the best research is clear, grounded, and generous.
+        </p>
+
+        <div class="tag-row" aria-label="Research interests">
+          <span class="tag">Plant Physiology</span>
+          <span class="tag">Phytochemistry</span>
+          <span class="tag">Computational Biology</span>
+          <span class="tag">Protein Structure</span>
+          <span class="tag">Bioinformatics</span>
+          <span class="tag">Transcriptomics</span>
+        </div>
+
+        <div class="list-rows" id="cv">
+          <div class="list-row">
+            <span class="key">Current role</span>
+            <span class="val">Assistant Professor of Botany</span>
+          </div>
+          <div class="list-row">
+            <span class="key">Teaching</span>
+            <span class="val">Cell biology, plant physiology, microbiology</span>
+          </div>
+          <div class="list-row">
+            <span class="key">Trajectory</span>
+            <span class="val">Moving toward full-time research</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual">
+        <div class="landscape-frame" aria-hidden="true">
+          <svg viewBox="0 0 900 670" role="img" aria-label="Abstract landscape illustration">
+            <defs>
+              <linearGradient id="sky" x1="0%" x2="0%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#8dc6ff"/>
+                <stop offset="56%" stop-color="#cde6ff"/>
+                <stop offset="100%" stop-color="#fff7ec"/>
+              </linearGradient>
+              <linearGradient id="water" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#68a8c9"/>
+                <stop offset="100%" stop-color="#4c7d98"/>
+              </linearGradient>
+            </defs>
+            <rect width="900" height="670" fill="url(#sky)"/>
+            <path d="M0 280c76-12 116-49 191-92 50-29 103-47 164-31 44 12 61 44 94 61 40 21 77 2 126-18 51-21 99-43 142-26 39 15 74 61 113 73 25 8 46 7 70 3v420H0V280z" fill="#68a16f"/>
+            <path d="M0 322c52-8 103-7 152 0 74 11 125 39 199 52 71 12 129-10 198-33 55-18 111-24 170-7 60 17 109 15 181-11v347H0V322z" fill="#4f8a64"/>
+            <path d="M90 610c98-79 189-121 282-129 121-10 231 25 319 88 22 15 52 13 83 6 48-10 83-9 126 0v95H90z" fill="url(#water)"/>
+            <path d="M0 540c116-20 214-45 302-60 61-10 107-9 158 9 69 24 108 33 178 33 97 0 168-14 262-46v194H0z" fill="#37657d" opacity=".46"/>
+            <path d="M106 604c18-44 48-78 78-106 30-27 79-50 140-50 47 0 81 16 110 40 37 31 61 72 83 116" stroke="#f8efe1" stroke-width="12" stroke-linecap="round" fill="none" opacity=".9"/>
+            <path d="M680 534c17-19 45-29 76-33 38-4 71 3 101 15" stroke="#f8efe1" stroke-width="10" stroke-linecap="round" fill="none" opacity=".82"/>
+            <path d="M430 575c2-46 5-83 17-118" stroke="#f8efe1" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/>
+            <path d="M497 473c-5 32-7 61 2 101" stroke="#f8efe1" stroke-width="8" stroke-linecap="round" fill="none" opacity=".42"/>
+            <circle cx="536" cy="454" r="22" fill="#f4d7b0"/>
+            <path d="M531 477c7 25 10 53 10 91" stroke="#2b241e" stroke-width="8" stroke-linecap="round"/>
+            <path d="M521 494c-10 15-28 30-44 39" stroke="#2b241e" stroke-width="7" stroke-linecap="round"/>
+            <path d="M543 495c18 12 36 27 52 46" stroke="#2b241e" stroke-width="7" stroke-linecap="round"/>
+            <path d="M519 449c-7-23 7-48 30-57 29-11 54 5 61 32" stroke="#2b241e" stroke-width="16" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="shell" id="contact">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="eyebrow-tag">Contact</span>
+          <h2 class="contact-title">Open to conversation, collaboration, and future research opportunities.</h2>
+          <p class="contact-copy">
+            If you would like to talk about teaching, research, or a possible PhD opportunity, the easiest way to reach me is by
+            email. I also keep an active professional profile on LinkedIn.
+          </p>
+        </div>
+
+        <div class="socials" aria-label="Social links">
+          <a class="social" href="mailto:mebinjoseph1496@gmail.com" aria-label="Email">@</a>
+          <a class="social" href="https://www.linkedin.com/in/mebinjoseph" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a class="social" href="#home" aria-label="Back to top">↑</a>
+        </div>
+      </div>
+
+      <div class="fineprint">
+        <span>Assistant Professor of Botany</span>
+        <span>St. Joseph University, Dimapur, Nagaland, India</span>
+        <span>Built as a separate inspired page</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="contact-band">
+    <div class="shell">
+      <div class="socials" aria-label="Additional links" style="justify-content:center;">
+        <a class="social" href="mailto:mebinjoseph1496@gmail.com" aria-label="Email">mail</a>
+        <a class="social" href="https://www.linkedin.com/in/mebinjoseph" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  const nav = document.getElementById('siteNav');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = Array.from(nav.querySelectorAll('a'));
+
+  navToggle?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navLinks.forEach((other) => other.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach((node) => observer.observe(node));
+  } else {
+    reveals.forEach((node) => node.classList.add('in'));
+  }
+</script>
+</body>
+</html>
